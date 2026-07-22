@@ -1,0 +1,113 @@
+// ============================================================
+// Components / Property Gallery
+// Figma: card (padding 50) — thumbnail strip 134px, twin main
+// images (2-up desktop / 1-up mobile, radius 10), centered nav:
+// arrow / dots / arrow.
+// ============================================================
+
+@use '../tools/mixins' as *;
+
+.c-gallery {
+	--card-pad: clamp(1rem, 0.7rem + 1.8vw, 3.125rem);
+
+	gap: var(--space-7);
+
+	&__thumbs {
+		display: flex;
+		gap: var(--space-2-5);
+		overflow-x: auto;
+		scrollbar-width: none;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+	}
+
+	&__thumb {
+		display: block;
+		width: clamp(4.5rem, 4rem + 2vw, 7.75rem); // → 124px.
+		padding: 0;
+		overflow: hidden;
+		cursor: pointer;
+		background: none;
+		border: 2px solid transparent;
+		border-radius: var(--radius-md);
+		opacity: 0.6;
+		transition:
+			opacity var(--duration-base) var(--ease-out),
+			border-color var(--duration-base) var(--ease-out);
+
+		@include focus-ring;
+
+		&.is-active,
+		&:hover {
+			border-color: var(--color-primary);
+			opacity: 1;
+		}
+
+		img {
+			display: block;
+			width: 100%;
+			aspect-ratio: 16 / 10;
+			object-fit: cover;
+		}
+	}
+
+	&__track {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 100%;
+		gap: var(--space-5);
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+		overscroll-behavior-x: contain;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+
+		@include mq('lg') {
+			grid-auto-columns: calc((100% - var(--space-5)) / 2);
+		}
+	}
+
+	&__slide {
+		margin: 0;
+		overflow: hidden;
+		scroll-snap-align: start;
+		border-radius: var(--radius-md);
+
+		img {
+			width: 100%;
+			height: 100%;
+			aspect-ratio: 733 / 583;
+			object-fit: cover;
+		}
+	}
+
+	&__nav {
+		display: flex;
+		gap: var(--space-4);
+		align-items: center;
+		justify-content: center;
+	}
+
+	&__dots {
+		display: flex;
+		gap: var(--space-1);
+	}
+
+	&__dot {
+		width: 0.75rem;
+		height: 0.25rem;
+		background-color: var(--color-grey-30);
+		border-radius: var(--radius-pill);
+		transition: background-color var(--duration-base) var(--ease-out);
+
+		&.is-active {
+			width: 1.5rem;
+			background-color: var(--color-primary);
+		}
+	}
+}

@@ -1,0 +1,160 @@
+// ============================================================
+// Pages / Property Details
+// Figma: title bar 65px (title 30 + location badge | price 24),
+// description + features cards 783px twin columns (padding 50),
+// facts row with dividers, checklist with purple markers,
+// split inquire layout (519px text | form card).
+// ============================================================
+
+@use '../tools/mixins' as *;
+
+.c-property {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(1.875rem, 1.4rem + 2vw, 3.125rem);
+
+	&__bar {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+
+		@include mq('md') {
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+		}
+	}
+
+	&__heading {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-4);
+		align-items: center;
+	}
+
+	&__title {
+		font-size: var(--text-h3);
+	}
+
+	&__price-wrap {
+		display: flex;
+		flex-direction: column;
+	}
+
+	&__price-label {
+		font-size: var(--text-small);
+		color: var(--color-text-muted);
+	}
+
+	&__price {
+		font-size: var(--text-card-title);
+		font-weight: var(--font-weight-semibold);
+	}
+
+	&__columns {
+		display: grid;
+		gap: var(--space-7);
+
+		@include mq('lg') {
+			grid-template-columns: 1fr 1fr;
+			align-items: start;
+		}
+	}
+
+	&__description {
+		--card-pad: clamp(1.5rem, 1.1rem + 1.8vw, 3.125rem);
+
+		gap: var(--space-7);
+	}
+
+	&__section-title {
+		margin-block-end: var(--space-3);
+		font-size: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+	}
+
+	&__content {
+		p + p {
+			margin-block-start: var(--space-3);
+		}
+	}
+
+	&__facts {
+		display: flex;
+		flex-wrap: wrap;
+		padding-block-start: var(--space-5);
+		border-block-start: var(--border);
+
+		li {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-2);
+			flex: 1 1 33%;
+			min-width: 8rem;
+			padding-block: var(--space-2);
+
+			& + li {
+				padding-inline-start: var(--space-5);
+				border-inline-start: var(--border);
+			}
+		}
+	}
+
+	&__fact-label {
+		display: flex;
+		gap: var(--space-2);
+		align-items: center;
+		font-size: var(--text-small);
+		color: var(--color-text-muted);
+
+		svg {
+			width: 1.5rem;
+			height: 1.5rem;
+		}
+	}
+
+	&__fact-value {
+		font-size: var(--text-card-title);
+		font-weight: var(--font-weight-semibold);
+	}
+
+	&__features {
+		--card-pad: clamp(1.5rem, 1.1rem + 1.8vw, 3.125rem);
+	}
+
+	&__features-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+
+		li {
+			display: flex;
+			gap: var(--space-2-5);
+			align-items: flex-start;
+			padding: var(--space-3) var(--space-4);
+			background-color: var(--color-grey-10);
+			border-inline-start: 2px solid var(--color-purple-60);
+
+			svg {
+				width: 1.5rem;
+				height: 1.5rem;
+				flex-shrink: 0;
+				color: var(--color-accent);
+			}
+		}
+	}
+}
+
+// Split inquire layout on the property page.
+.c-inquiry--split {
+	@include mq('xl') {
+		display: grid;
+		grid-template-columns: minmax(0, 32.4375rem) 1fr; // Figma: 519px text column.
+		gap: var(--space-10);
+		align-items: start;
+
+		.c-section-header {
+			position: sticky;
+			top: var(--space-8);
+		}
+	}
+}
