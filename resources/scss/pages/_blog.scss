@@ -1,0 +1,300 @@
+// ============================================================
+// Pages / Blog, archives, search, 404
+// No Figma source — composed from the existing design system so
+// these templates read as part of the same site: card surfaces,
+// 12px radii, muted supporting text, purple accents.
+// ============================================================
+
+@use '../tools/mixins' as *;
+
+// ------------------------------------------------ Post grid
+.c-post-grid {
+	display: grid;
+	gap: var(--space-7);
+
+	@include mq('md') {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@include mq('xl') {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.c-post-card {
+	position: relative;
+	gap: var(--space-6);
+
+	&__media {
+		margin: calc(var(--card-pad) * -1) calc(var(--card-pad) * -1) 0;
+		overflow: hidden;
+
+		img {
+			display: block;
+			width: 100%;
+			aspect-ratio: 16 / 10;
+			object-fit: cover;
+			transition: transform var(--duration-slow) var(--ease-out);
+		}
+	}
+
+	&__body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+	}
+
+	&__meta {
+		display: flex;
+		gap: var(--space-2-5);
+		align-items: center;
+		font-size: var(--text-small);
+		color: var(--color-text-muted);
+	}
+
+	&__title {
+		font-size: var(--text-card-title);
+	}
+
+	// One link per card, stretched over the whole surface.
+	&__link {
+		color: inherit;
+
+		&::after {
+			position: absolute;
+			inset: 0;
+			content: '';
+		}
+
+		&:focus-visible {
+			outline: none;
+		}
+	}
+
+	&__excerpt {
+		color: var(--color-text-muted);
+	}
+
+	&__action {
+		align-self: flex-start;
+		margin-block-start: auto;
+	}
+
+	// Hover / focus affordance driven by the stretched link.
+	&:hover img,
+	&:focus-within img {
+		transform: scale(1.03);
+	}
+
+	&:focus-within {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		img {
+			transition: none;
+		}
+
+		&:hover img,
+		&:focus-within img {
+			transform: none;
+		}
+	}
+}
+
+// ------------------------------------------------ Single post / page
+.c-post {
+	&__meta {
+		display: flex;
+		gap: var(--space-2-5);
+		align-items: center;
+		font-size: var(--text-small);
+		color: var(--color-text-muted);
+	}
+
+	&__layout {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-8);
+	}
+
+	&__media {
+		overflow: hidden;
+		border-radius: var(--radius-xl);
+
+		img {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+	}
+
+	&__content {
+		max-width: 48rem; // Comfortable measure for long-form reading.
+		margin-inline: auto;
+	}
+
+	&__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-4);
+		justify-content: center;
+	}
+
+	&__pages {
+		display: flex;
+		gap: var(--space-4);
+		margin-block-start: var(--space-8);
+	}
+}
+
+// Long-form content scope: the only place bare HTML elements are styled.
+.s-content {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+	color: var(--color-text-muted);
+
+	h2,
+	h3,
+	h4 {
+		margin-block-start: var(--space-6);
+		color: var(--color-white);
+	}
+
+	a {
+		color: var(--color-purple-75);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	ul,
+	ol {
+		padding-inline-start: var(--space-7);
+		list-style: revert;
+	}
+
+	li + li {
+		margin-block-start: var(--space-2);
+	}
+
+	blockquote {
+		padding-inline-start: var(--space-6);
+		font-size: var(--text-card-title);
+		color: var(--color-white);
+		border-inline-start: 2px solid var(--color-purple-60);
+	}
+
+	img,
+	figure {
+		max-width: 100%;
+		height: auto;
+		border-radius: var(--radius-lg);
+	}
+
+	code {
+		padding: 0.125em 0.375em;
+		font-size: 0.9em;
+		background-color: var(--color-grey-15);
+		border-radius: var(--radius-sm);
+	}
+
+	pre {
+		padding: var(--space-6);
+		overflow-x: auto;
+		background-color: var(--color-grey-10);
+		border: var(--border);
+		border-radius: var(--radius-lg);
+	}
+}
+
+// ------------------------------------------------ Prev / next
+.c-post-nav {
+	display: grid;
+	gap: var(--space-7);
+
+	@include mq('md') {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	&__link {
+		gap: var(--space-2);
+
+		@include focus-ring;
+
+		&--next {
+			text-align: end;
+		}
+	}
+
+	&__label {
+		font-size: var(--text-small);
+		color: var(--color-text-muted);
+	}
+
+	&__title {
+		font-size: var(--text-card-title);
+		font-weight: var(--font-weight-semibold);
+		color: var(--color-white);
+	}
+}
+
+// ------------------------------------------------ Empty states
+.c-empty {
+	gap: var(--space-6);
+	align-items: center;
+	text-align: center;
+
+	&__title {
+		font-size: var(--text-h3);
+	}
+
+	&__text {
+		max-width: 40rem;
+	}
+
+	&__search {
+		width: min(100%, 28rem);
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-4);
+		justify-content: center;
+	}
+}
+
+// ------------------------------------------------ Search form
+.c-search-form {
+	max-width: 32rem;
+	margin-block-end: var(--space-8);
+}
+
+.search-form {
+	display: flex;
+	gap: var(--space-4);
+
+	label {
+		flex: 1;
+	}
+
+	.search-field {
+		width: 100%;
+		padding: 1rem 1.25rem;
+		color: var(--color-white);
+		background-color: var(--color-grey-10);
+		border: var(--border);
+		border-radius: var(--radius-md);
+	}
+
+	.search-submit {
+		padding: 1rem var(--space-6);
+		color: var(--color-white);
+		cursor: pointer;
+		background-color: var(--color-purple-60);
+		border: 0;
+		border-radius: var(--radius-md);
+	}
+}
