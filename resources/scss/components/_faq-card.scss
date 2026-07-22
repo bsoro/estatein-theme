@@ -1,0 +1,30 @@
+// ============================================================
+// Components / FAQ Card
+// Figma: 512×346, padding 50, question 24 SemiBold, excerpt 18
+// Grey/60 (2-line clamp), bordered Read More button.
+// ============================================================
+
+@use '../tools/mixins' as *;
+
+.c-faq-card {
+	--card-pad: clamp(1.5rem, 1.1rem + 1.8vw, 3.125rem); // 24 → 50.
+
+	gap: var(--space-7);
+	height: 100%;
+
+	&__question {
+		font-size: var(--text-card-title);
+	}
+
+	&__excerpt {
+		color: var(--color-text-muted);
+
+		@include line-clamp(3);
+	}
+
+	&__action {
+		align-self: flex-start;
+		margin-block-start: auto;
+		padding-block: 1.125rem;
+	}
+}

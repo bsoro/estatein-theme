@@ -1,0 +1,77 @@
+// ============================================================
+// Components / Testimonial Card + star rating
+// Figma: 512×442 card, padding 50, 44px star badges, title 24,
+// quote 18, avatar 60 + name / muted location.
+// ============================================================
+
+.c-testimonial-card {
+	--card-pad: clamp(1.5rem, 1.1rem + 1.8vw, 3.125rem); // 24 → 50.
+
+	gap: var(--space-7);
+	height: 100%;
+
+	&__body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+	}
+
+	&__title {
+		font-size: var(--text-card-title);
+	}
+
+	&__quote {
+		margin: 0;
+		color: var(--color-text);
+	}
+
+	&__author {
+		display: flex;
+		gap: var(--space-3);
+		align-items: center;
+		margin-block-start: auto;
+
+		p {
+			display: flex;
+			flex-direction: column;
+		}
+	}
+
+	&__avatar {
+		width: 3.75rem; // Figma: 60px.
+		height: 3.75rem;
+		object-fit: cover;
+		border-radius: var(--radius-pill);
+	}
+
+	&__name {
+		font-weight: var(--font-weight-semibold);
+	}
+
+	&__location {
+		font-size: var(--text-small);
+		color: var(--color-text-muted);
+	}
+}
+
+.c-stars {
+	display: flex;
+	gap: var(--space-2-5);
+
+	&__star {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.75rem; // Figma: 44px badge.
+		aspect-ratio: 1;
+		color: var(--color-star);
+		background-color: var(--color-grey-08);
+		border: var(--border);
+		border-radius: var(--radius-pill);
+
+		svg {
+			width: 1.5rem;
+			height: 1.5rem;
+		}
+	}
+}

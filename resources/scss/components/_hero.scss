@@ -1,0 +1,180 @@
+// ============================================================
+// Components / Home Hero
+// Figma: 50/50 split (920/920 @1920), copy column padded to the
+// page gutter, H1 60, intro 18 Grey/60, buttons row, 3 stat
+// cards; media column full-bleed right; 175px rotating badge
+// bridging the columns at the heading line.
+// ============================================================
+
+@use '../tools/mixins' as *;
+
+.c-hero {
+	background-color: var(--color-grey-08);
+	border-block-end: var(--border);
+
+	&__inner {
+		position: relative;
+		display: flex;
+		flex-direction: column-reverse;
+
+		@include mq('lg') {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			align-items: stretch;
+		}
+	}
+
+	&__content {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-8);
+		padding-block: clamp(2.5rem, 1.8rem + 3vw, 6rem);
+		padding-inline: var(--container-gutter);
+
+		@include mq('lg') {
+			max-width: calc(920px - var(--container-gutter));
+			padding-inline-end: var(--space-10);
+			margin-inline-start: auto;
+			justify-content: center;
+		}
+	}
+
+	&__title {
+		font-size: var(--text-display);
+
+		@include mq('lg') {
+			// Keep room for the rotating badge overlapping the column.
+			padding-inline-end: var(--space-12);
+		}
+	}
+
+	&__text {
+		color: var(--color-text-muted);
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-5);
+
+		.c-btn {
+			padding-block: 1.125rem;
+		}
+	}
+
+	&__stats {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: var(--space-5);
+
+		@include mq('md') {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		// The third stat spans both columns on small screens (Figma mobile).
+		li:nth-child(3) {
+			grid-column: 1 / -1;
+
+			@include mq('md') {
+				grid-column: auto;
+			}
+		}
+	}
+
+	&__media {
+		position: relative;
+		min-height: 16rem;
+		overflow: hidden;
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		@include mq('lg') {
+			min-height: 0;
+		}
+	}
+
+	// Rotating circular text badge.
+	&__badge {
+		position: absolute;
+		top: clamp(1rem, 4vw, 9rem);
+		right: var(--container-gutter);
+		display: grid;
+		place-items: center;
+		width: clamp(6rem, 5rem + 4vw, 10.9375rem); // → 175px.
+		aspect-ratio: 1;
+		color: var(--color-white);
+		background-color: var(--color-grey-08);
+		border-radius: var(--radius-pill);
+
+		@include mq('lg') {
+			top: 9rem;
+			right: auto;
+			left: calc(50% - 5.5rem);
+		}
+
+		&:hover {
+			color: var(--color-white);
+		}
+	}
+
+	&__badge-ring {
+		position: absolute;
+		inset: 8%;
+		animation: hero-badge-spin 20s linear infinite;
+
+		text {
+			font-size: 0.6875rem;
+			font-weight: var(--font-weight-medium);
+			letter-spacing: 0.16em;
+			text-transform: capitalize;
+			fill: currentcolor;
+		}
+	}
+
+	&__badge-arrow {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 46%;
+		aspect-ratio: 1;
+		background-color: var(--color-grey-10);
+		border: var(--border);
+		border-radius: var(--radius-pill);
+
+		svg {
+			width: 45%;
+			height: 45%;
+		}
+	}
+}
+
+@keyframes hero-badge-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+// Stat card — also used on the About page.
+.c-stat {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+	padding: var(--space-4) var(--space-6);
+	background-color: var(--color-grey-10);
+	border: var(--border);
+	border-radius: var(--radius-md);
+
+	&__value {
+		font-size: var(--text-stat);
+		font-weight: var(--font-weight-bold);
+	}
+
+	&__label {
+		font-size: var(--text-small);
+		color: var(--color-text-muted);
+	}
+}

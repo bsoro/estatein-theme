@@ -1,0 +1,75 @@
+// ============================================================
+// Components / Feature Cards strip
+// Figma: full-width Grey/10 band with 20px inset, four cards
+// 455×212 — 82px icon circle top-center, 20px label centered,
+// 34px arrow pinned top-right.
+// ============================================================
+
+@use '../tools/mixins' as *;
+
+.c-features {
+	padding: var(--space-5);
+	background-color: var(--color-grey-10);
+	border-block-end: var(--border);
+
+	&__list {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: var(--space-5);
+
+		@include mq('xl') {
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+}
+
+.c-feature-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	align-items: center;
+	height: 100%;
+	padding: clamp(var(--space-5), 1rem + 1vw, var(--space-8)) var(--space-5) var(--space-5);
+	text-align: center;
+	background-color: var(--color-grey-08);
+	border: var(--border);
+	border-radius: var(--radius-lg);
+	transition: border-color var(--duration-base) var(--ease-out);
+
+	@include focus-ring;
+
+	&:hover {
+		color: inherit;
+		border-color: var(--color-purple-60);
+	}
+
+	&__arrow {
+		position: absolute;
+		top: var(--space-5);
+		right: var(--space-5);
+		color: var(--color-white);
+
+		svg {
+			width: 2.125rem; // Figma: 34px.
+			height: 2.125rem;
+		}
+	}
+
+	&__icon {
+		color: var(--color-accent);
+
+		svg {
+			width: 60%;
+			height: 60%;
+		}
+	}
+
+	&__label {
+		max-width: 26rem;
+		margin-block-start: auto;
+		font-size: clamp(1rem, 0.93rem + 0.3vw, 1.25rem); // 16 → 20.
+		font-weight: var(--font-weight-semibold);
+		color: var(--color-white);
+	}
+}
