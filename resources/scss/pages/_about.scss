@@ -1,0 +1,372 @@
+// ============================================================
+// Pages / About Us
+// Figma: hero split (copy + stats | image), values 2×2 bordered
+// grid (999px, 60 padding, internal divider lines), achievement
+// cards ×3, step cards 3×2, team cards 377×517 (padding 30,
+// badge overlapping photo), client cards 774×478.
+// ============================================================
+
+@use '../tools/mixins' as *;
+
+// ------------------------------------------------ Hero
+.c-about-hero {
+	display: grid;
+	gap: var(--space-8);
+	align-items: center;
+
+	@include mq('lg') {
+		grid-template-columns: 1fr 1fr;
+		gap: var(--space-10);
+	}
+
+	&__content {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-7);
+	}
+
+	&__stats {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: var(--space-5);
+
+		@include mq('md') {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		li:nth-child(3) {
+			grid-column: 1 / -1;
+
+			@include mq('md') {
+				grid-column: auto;
+			}
+		}
+	}
+
+	&__media {
+		overflow: hidden;
+		border-radius: var(--radius-lg);
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+}
+
+// ------------------------------------------------ Values
+.c-values {
+	@include mq('lg') {
+		display: grid;
+		grid-template-columns: minmax(0, 32.3125rem) 1fr; // Figma: 517px.
+		gap: var(--space-10);
+		align-items: center;
+
+		.c-section-header {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+
+	&__grid {
+		display: grid;
+		gap: var(--space-5);
+		padding: clamp(1.5rem, 1rem + 2vw, 3.75rem); // → 60px.
+		margin-block-start: var(--space-7);
+		background-color: var(--color-grey-08);
+		border: var(--border);
+		border-radius: var(--radius-lg);
+		box-shadow: 0 0 0 10px rgb(255 255 255 / 2%);
+
+		@include mq('md') {
+			grid-template-columns: 1fr 1fr;
+			gap: var(--space-7) var(--space-7);
+		}
+
+		@include mq('lg') {
+			margin-block-start: 0;
+		}
+	}
+}
+
+.c-value-card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+
+	// Internal divider lines per Figma (right + bottom of first cells).
+	@include mq('md') {
+		&:nth-child(odd) {
+			padding-inline-end: var(--space-7);
+			border-inline-end: var(--border);
+		}
+
+		&:nth-child(-n + 2) {
+			padding-block-end: var(--space-7);
+			border-block-end: var(--border);
+		}
+	}
+
+	&__head {
+		display: flex;
+		gap: var(--space-3);
+		align-items: center;
+	}
+
+	&__icon {
+		width: 3.25rem;
+		border-color: var(--color-purple-60);
+	}
+
+	&__title {
+		font-size: var(--text-card-title);
+		font-weight: var(--font-weight-semibold);
+	}
+
+	&__text {
+		font-size: var(--text-small);
+		color: var(--color-text-muted);
+	}
+}
+
+// ------------------------------------------------ Achievements
+.c-achievements {
+	display: grid;
+	gap: var(--space-5);
+	margin-block-start: var(--space-8);
+
+	@include mq('lg') {
+		grid-template-columns: repeat(3, 1fr);
+		gap: var(--space-7);
+	}
+}
+
+.c-achievement-card {
+	--card-pad: clamp(1.5rem, 1.1rem + 1.8vw, 3.125rem);
+
+	gap: var(--space-3);
+	box-shadow: 0 0 0 6px rgb(255 255 255 / 2%);
+
+	&__title {
+		font-size: var(--text-card-title);
+	}
+}
+
+// ------------------------------------------------ Steps
+.c-steps {
+	display: grid;
+	gap: var(--space-5);
+	margin-block-start: var(--space-8);
+	counter-reset: estatein-step;
+
+	@include mq('md') {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	@include mq('xl') {
+		grid-template-columns: repeat(3, 1fr);
+		gap: var(--space-5) var(--space-5);
+	}
+}
+
+.c-step-card {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+	border-inline-start: 1px solid var(--color-purple-60);
+	border-start-start-radius: var(--radius-md);
+
+	&__label {
+		padding: var(--space-4) var(--space-6);
+		font-size: clamp(1rem, 0.93rem + 0.3vw, 1.25rem);
+		font-weight: var(--font-weight-semibold);
+		background: linear-gradient(90deg, rgb(112 59 247 / 12%), transparent);
+		border-block-end: var(--border);
+	}
+
+	&__body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+		flex-grow: 1;
+		padding: var(--space-6);
+		background-color: var(--color-grey-10);
+		border: var(--border);
+		border-block-start: 0;
+		border-start-start-radius: 0;
+		border-end-end-radius: var(--radius-md);
+	}
+
+	&__title {
+		font-size: var(--text-card-title);
+		font-weight: var(--font-weight-semibold);
+	}
+
+	&__text {
+		font-size: var(--text-small);
+		color: var(--color-text-muted);
+	}
+}
+
+// ------------------------------------------------ Team
+.c-team {
+	display: grid;
+	gap: var(--space-5);
+	margin-block-start: var(--space-8);
+
+	@include mq('md') {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	@include mq('xl') {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+.c-team-card {
+	--card-pad: var(--space-6); // Figma: 30px.
+
+	gap: var(--space-6);
+	text-align: center;
+
+	&__media {
+		position: relative;
+
+		img {
+			width: 100%;
+			aspect-ratio: 317 / 253;
+			object-fit: cover;
+			border-radius: var(--radius-md);
+		}
+	}
+
+	// Social badge overlapping the photo bottom edge.
+	&__badge {
+		position: absolute;
+		bottom: -1.625rem;
+		left: 50%;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 4.75rem; // Figma: 76px.
+		height: 3.25rem; // Figma: 52px.
+		color: var(--color-white);
+		background-color: var(--color-primary);
+		border-radius: var(--radius-pill);
+		transform: translateX(-50%);
+		transition: background-color var(--duration-base) var(--ease-out);
+
+		&:hover {
+			color: var(--color-white);
+			background-color: var(--color-primary-hover);
+		}
+
+		svg {
+			width: 1.5rem;
+			height: 1.5rem;
+		}
+	}
+
+	&__body {
+		margin-block-start: var(--space-2);
+	}
+
+	&__name {
+		font-size: var(--text-card-title);
+	}
+
+	&__role {
+		font-size: var(--text-small);
+		color: var(--color-text-muted);
+	}
+
+	// "Say Hello" pill.
+	&__hello {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: var(--space-3) var(--space-5);
+		margin-block-start: auto;
+		color: var(--color-white);
+		background-color: var(--color-grey-10);
+		border: var(--border);
+		border-radius: var(--radius-pill);
+		transition: border-color var(--duration-base) var(--ease-out);
+
+		&:hover {
+			color: var(--color-white);
+			border-color: var(--color-primary);
+		}
+
+		svg {
+			width: 1.5rem;
+			height: 1.5rem;
+			color: var(--color-accent);
+		}
+	}
+}
+
+// ------------------------------------------------ Clients
+.c-carousel__track--pair {
+	@include mq('lg') {
+		grid-auto-columns: calc((100% - var(--space-7)) / 2);
+	}
+}
+
+.c-client-card {
+	--card-pad: clamp(1.5rem, 1.1rem + 1.8vw, 3.125rem);
+
+	gap: var(--space-7);
+	height: 100%;
+
+	&__head {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-4);
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	&__since {
+		font-size: var(--text-small);
+		color: var(--color-text-muted);
+	}
+
+	&__name {
+		font-size: var(--text-h3);
+	}
+
+	&__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-7);
+		margin: 0;
+
+		dt {
+			font-size: var(--text-small);
+			color: var(--color-text-muted);
+		}
+
+		dd {
+			margin: 0;
+			font-weight: var(--font-weight-semibold);
+		}
+	}
+
+	&__quote {
+		padding: var(--space-5) var(--space-6);
+		margin: 0;
+		color: var(--color-text-muted);
+		background-color: var(--color-grey-10);
+		border: var(--border);
+		border-radius: var(--radius-md);
+	}
+
+	&__quote-label {
+		margin-block-end: var(--space-2);
+		font-weight: var(--font-weight-semibold);
+		color: var(--color-white);
+	}
+}
