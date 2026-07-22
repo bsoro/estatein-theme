@@ -1,0 +1,31 @@
+parameters:
+    level: 6
+    paths:
+        - app
+        - functions.php
+        - template-parts
+        - page-templates
+        - templates
+        - 404.php
+        - archive.php
+        - archive-property.php
+        - footer.php
+        - front-page.php
+        - header.php
+        - home.php
+        - index.php
+        - page.php
+        - search.php
+        - single.php
+        - single-property.php
+    bootstrapFiles:
+        - phpstan-bootstrap.php
+    treatPhpDocTypesAsCertain: false
+    ignoreErrors:
+        # WP stubs type $args['container'] as string, but core documents and
+        # handles `false` to omit the wrapper element entirely.
+        -
+            message: "#^Parameter \\#1 \\$args of function wp_nav_menu expects array\\{#"
+            paths:
+                - header.php
+                - footer.php

@@ -1,0 +1,40 @@
+{
+  "name": "estatein-theme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vite-powered front-end for the Estatein WordPress theme.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint:js": "eslint resources/js",
+    "lint:css": "stylelint \"resources/scss/**/*.scss\"",
+    "lint": "npm run lint:js && npm run lint:css",
+    "format": "prettier --write \"resources/**/*.{js,scss,json}\"",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.9.0",
+    "eslint": "^9.9.0",
+    "eslint-config-prettier": "^9.1.0",
+    "globals": "^15.9.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.1.1",
+    "postcss": "^8.4.41",
+    "prettier": "^3.3.3",
+    "sass-embedded": "^1.79.0",
+    "stylelint": "^16.9.0",
+    "stylelint-config-standard-scss": "^13.1.0",
+    "vite": "^5.4.0"
+  },
+  "lint-staged": {
+    "*.js": "eslint --fix",
+    "*.scss": "stylelint --fix",
+    "*.{js,scss,json,md}": "prettier --write"
+  },
+  "browserslist": [
+    "defaults",
+    "not IE 11"
+  ]
+}

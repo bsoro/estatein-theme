@@ -1,0 +1,52 @@
+// ============================================================
+// Estatein — main stylesheet (ITCSS)
+// Layer order matters: each layer increases in specificity.
+// ============================================================
+
+// 1. Settings — design tokens, no CSS output except :root vars.
+@use 'settings/tokens';
+
+// 2. Tools — mixins & functions, no CSS output.
+//    (Loaded by partials that need them via @use.)
+
+// 3. Generic — resets, fonts, box-sizing, normalization.
+@use 'generic/fonts';
+@use 'generic/reset';
+
+// 4. Elements — bare HTML element styling.
+@use 'elements/base';
+
+// 5. Objects — layout primitives (containers, grids).
+@use 'objects/container';
+
+// 6. Components — designed UI components (BEM).
+@use 'components/buttons';
+@use 'components/cards';
+@use 'components/badges';
+@use 'components/section-header';
+@use 'components/property-card';
+@use 'components/carousel';
+@use 'components/forms';
+@use 'components/banner';
+@use 'components/header';
+@use 'components/cta';
+@use 'components/footer';
+@use 'components/hero';
+@use 'components/feature-cards';
+@use 'components/testimonial-card';
+@use 'components/faq-card';
+@use 'components/page-hero';
+@use 'components/property-search';
+@use 'components/pagination';
+@use 'components/gallery';
+@use 'components/pricing';
+
+// 6b. Pages — page-scoped compositions.
+@use 'pages/property-single';
+@use 'pages/about';
+@use 'pages/services';
+@use 'pages/contact';
+@use 'pages/blog';
+
+// 7. Utilities — single-purpose helpers, highest specificity.
+@use 'utilities/utilities';

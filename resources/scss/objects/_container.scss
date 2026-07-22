@@ -1,0 +1,25 @@
+// ============================================================
+// Objects / Container — layout primitives.
+// ============================================================
+
+// Design container: 1596px max, fluid gutters (16 → 80px).
+.o-container {
+	width: 100%;
+	max-width: calc(var(--container-max) + (2 * var(--container-gutter)));
+	padding-inline: var(--container-gutter);
+	margin-inline: auto;
+
+	// Full-bleed variant for edge-to-edge bands that keep inner gutters.
+	&--wide {
+		max-width: none;
+	}
+}
+
+// Vertical section rhythm.
+.o-section {
+	padding-block: var(--section-pad);
+
+	& + & {
+		padding-block-start: 0;
+	}
+}

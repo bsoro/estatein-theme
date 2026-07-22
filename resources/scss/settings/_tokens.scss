@@ -1,0 +1,102 @@
+// ============================================================
+// Settings / Tokens
+// Every design token from the Estatein Figma file, exposed as
+// CSS custom properties. Source of truth: docs/ANALYSIS.md §5.
+// ============================================================
+
+:root {
+	// ---------------------------------------------------------- Colors
+	// Figma variables — Purple.
+	--color-purple-60: #703bf7; // Primary actions, accents.
+	--color-purple-65: #8254f8; // Hover for primary.
+	--color-purple-75: #a685fa; // Icon strokes, decorative.
+	--color-purple-90: #dbcefd; // Subtle tint (rare).
+
+	// Figma variables — Grey scale.
+	--color-grey-08: #141414; // Page canvas, secondary buttons.
+	--color-grey-10: #1a1a1a; // Raised surfaces, header, inputs.
+	--color-grey-15: #262626; // Borders, dividers.
+	--color-grey-20: #333; // Alt borders.
+	--color-grey-30: #4d4d4d; // Disabled text.
+	--color-grey-40: #666; // Muted text.
+	--color-grey-50: #808080; // Placeholder text.
+	--color-grey-60: #999; // Body copy.
+	--color-white: #fff;
+
+	// Semantic aliases.
+	--color-bg: var(--color-grey-08);
+	--color-surface: var(--color-grey-10);
+	--color-border: var(--color-grey-15);
+	--color-text: var(--color-white);
+	--color-text-muted: var(--color-grey-60);
+	--color-text-placeholder: var(--color-grey-50);
+	--color-primary: var(--color-purple-60);
+	--color-primary-hover: var(--color-purple-65);
+	--color-accent: var(--color-purple-75);
+	--color-star: #ffe500;
+	--color-overlay-10: rgb(255 255 255 / 10%);
+
+	// ---------------------------------------------------------- Typography
+	--font-sans: 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-weight-medium: 500;
+	--font-weight-semibold: 600;
+	--font-weight-bold: 700;
+
+	// Fluid type scale: mobile (390) → laptop (1440) → desktop (1920).
+	--text-display: clamp(1.875rem, 1.05rem + 3.4vw, 3.75rem); // 30 → 60 H1.
+	--text-h2: clamp(1.75rem, 1.2rem + 2.3vw, 3rem); // 28 → 48 sections.
+	--text-h3: clamp(1.25rem, 1.08rem + 0.7vw, 1.875rem); // 20 → 30 sub-sections.
+	--text-card-title: clamp(1.125rem, 1rem + 0.5vw, 1.5rem); // 18 → 24 card titles.
+	--text-stat: clamp(1.5rem, 1.2rem + 1.25vw, 2.5rem); // 24 → 40 stat numbers.
+	--text-body: clamp(0.875rem, 0.77rem + 0.45vw, 1.125rem); // 14 → 18 body / nav.
+	--text-small: clamp(0.75rem, 0.7rem + 0.3vw, 1rem); // 12 → 16 meta.
+	--leading-tight: 1.2;
+	--leading-body: 1.5;
+
+	// ---------------------------------------------------------- Spacing
+	// 4px-based scale observed across the file.
+	--space-1: 0.25rem; //  4
+	--space-2: 0.5rem; //  8
+	--space-2-5: 0.625rem; // 10
+	--space-3: 0.875rem; // 14
+	--space-4: 1rem; // 16
+	--space-5: 1.25rem; // 20
+	--space-6: 1.5rem; // 24
+	--space-7: 1.875rem; // 30
+	--space-8: 2.5rem; // 40
+	--space-9: 3.125rem; // 50
+	--space-10: 3.75rem; // 60
+	--space-12: 5rem; // 80
+	--space-14: 6.25rem; // 100
+	--space-16: 7.5rem; // 120
+
+	// Section rhythm (fluid).
+	--section-gap: clamp(3.125rem, 2rem + 4.7vw, 9.375rem); // 50 → 150.
+	--section-pad: clamp(2.5rem, 1.9rem + 2.5vw, 5rem); // 40 → 80.
+
+	// ---------------------------------------------------------- Layout
+	--container-max: 99.75rem; // 1596px design container.
+	--container-gutter: clamp(1rem, 0.2rem + 3.4vw, 5rem); // 16 → 80.
+
+	// ---------------------------------------------------------- Radius
+	--radius-sm: 0.5rem; //  8 small chips.
+	--radius-md: 0.625rem; // 10 buttons, inputs.
+	--radius-lg: 0.75rem; // 12 cards.
+	--radius-xl: 1rem; // 16 large media.
+	--radius-pill: 6.25rem; // Pills, badges, icon circles.
+
+	// ---------------------------------------------------------- Borders
+	--border-width: 1px;
+	--border: var(--border-width) solid var(--color-border);
+
+	// ---------------------------------------------------------- Motion
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--duration-fast: 150ms;
+	--duration-base: 250ms;
+	--duration-slow: 450ms;
+
+	// ---------------------------------------------------------- Z-index
+	--z-header: 100;
+	--z-drawer: 200;
+	--z-modal: 300;
+}

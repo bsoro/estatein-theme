@@ -1,0 +1,20 @@
+/*
+Theme Name:        Estatein
+Theme URI:         https://github.com/bsoro/estatein-theme
+Author:            Bryan Soro
+Author URI:        https://github.com/bsoro
+Description:       Custom dark-theme real estate WordPress theme converted from the Estatein Figma UI template. Object-oriented architecture, Vite-powered assets, ITCSS/BEM styling, no page-builder dependencies.
+Version:           0.1.0
+Requires at least: 6.5
+Tested up to:      6.8
+Requires PHP:      8.3
+License:           GNU General Public License v2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       estatein
+Tags:              real-estate, dark, custom-theme, block-styles
+*/
+
+/*
+ * All styles are compiled from resources/scss via Vite and enqueued
+ * from the dist/ directory. This file exists for theme registration only.
+ */

@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build output
+dist/
+
+# Environment
+.env
+.env.*
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.log
+
+# Tooling caches
+.phpunit.result.cache
+.phpcs-cache
+.eslintcache
+.impeccable/
