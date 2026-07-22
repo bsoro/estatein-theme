@@ -1,0 +1,173 @@
+// ============================================================
+// Pages / Services
+// Figma (`104:10350`): hero + feature strip, then service blocks.
+// Wide block: header on top, 512×266 cards in a 3-column grid
+// (30 gap), promo tile 1052×266 spanning the last two columns.
+// Split block: 519px header/promo column + 1017px 2×2 card grid
+// (493.5×293). Card padding 50, 82px icon circle, 20px gap to the
+// title, 30px to the paragraph.
+// ============================================================
+
+@use '../tools/mixins' as *;
+
+.c-service-block {
+	display: grid;
+	gap: var(--space-8);
+
+	&__grid {
+		display: grid;
+		gap: var(--space-5);
+
+		@include mq('md') {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	// ---------------------------------------------- Wide layout
+	&--wide &__grid {
+		@include mq('xl') {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--space-7); // Figma: 30px.
+		}
+	}
+
+	&__promo {
+		display: flex;
+
+		@include mq('md') {
+			grid-column: 1 / -1;
+		}
+
+		@include mq('xl') {
+			grid-column: span 2;
+		}
+
+		> * {
+			width: 100%;
+		}
+	}
+
+	// ---------------------------------------------- Split layout
+	&--split {
+		@include mq('xl') {
+			grid-template-columns: minmax(0, 32.4375rem) minmax(0, 1fr); // Figma: 519px.
+			gap: var(--space-10);
+			align-items: start;
+		}
+	}
+
+	&--split &__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-8);
+
+		.c-section-header {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+}
+
+// ------------------------------------------------ Service card
+.c-service-card {
+	--card-pad: clamp(1.25rem, 0.75rem + 2vw, 3.125rem); // 20 → 50.
+
+	gap: var(--space-7);
+
+	&__head {
+		display: flex;
+		gap: var(--space-5);
+		align-items: center;
+	}
+
+	&__icon svg {
+		width: 41.5%; // Figma: 34px inside the 82px circle.
+		height: 41.5%;
+	}
+
+	&__title {
+		font-size: clamp(1.125rem, 1rem + 0.4vw, 1.5rem); // 18 → 24.
+		font-weight: var(--font-weight-semibold);
+		color: var(--color-white);
+	}
+
+	&__text {
+		margin-block-start: auto;
+		color: var(--color-text-muted);
+	}
+}
+
+// ------------------------------------------------ Promo tile
+.c-service-promo {
+	--card-pad: clamp(1.25rem, 0.75rem + 2vw, 3.125rem); // 20 → 50.
+
+	position: relative;
+	gap: var(--space-6);
+	height: 100%;
+	background-color: var(--color-grey-10);
+
+	// Abstract line pattern from the Figma tile — decorative only.
+	&::before {
+		position: absolute;
+		inset: 0;
+		content: '';
+		background-image: repeating-linear-gradient(
+			115deg,
+			transparent 0,
+			transparent 3.5rem,
+			rgb(255 255 255 / 2.5%) 3.5rem,
+			rgb(255 255 255 / 2.5%) 3.5625rem
+		);
+		pointer-events: none;
+	}
+
+	> * {
+		position: relative;
+	}
+
+	&__title {
+		font-size: clamp(1.125rem, 1rem + 0.5vw, 1.75rem); // 18 → 28.
+	}
+
+	&__text {
+		margin-block-end: auto;
+		color: var(--color-text-muted);
+	}
+
+	&__action {
+		align-self: flex-start;
+	}
+
+	// Wide tile: the action sits beside the heading.
+	@include mq('lg') {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+
+		&__title {
+			grid-column: 1;
+		}
+
+		&__text {
+			grid-column: 1;
+		}
+
+		&__action {
+			grid-row: 1;
+			grid-column: 2;
+		}
+	}
+
+	// Stacked tile (split layout): full-width action below the copy.
+	&--block {
+		@include mq('lg') {
+			display: flex;
+			flex-direction: column;
+		}
+
+		.c-service-promo__action {
+			align-self: stretch;
+			text-align: center;
+		}
+	}
+}
