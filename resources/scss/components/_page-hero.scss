@@ -1,0 +1,35 @@
+// ============================================================
+// Components / Page Hero band
+// Figma: Grey/10 full-width band, generous block padding,
+// H1 48–60, intro 18 Grey/60 at ~1358px measure.
+// ============================================================
+
+.c-page-hero {
+	background-color: var(--color-grey-10);
+	border-block-end: var(--border);
+
+	&__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+		max-width: 88rem;
+		padding-block: clamp(2.5rem, 1.6rem + 4vw, 6.25rem);
+	}
+
+	&__title {
+		font-size: var(--text-h2);
+	}
+
+	&__intro {
+		color: var(--color-text-muted);
+	}
+
+	// Flush: the following element (search bar) overlaps the band edge.
+	&--flush {
+		border-block-end: 0;
+
+		.c-page-hero__inner {
+			padding-block-end: clamp(4.5rem, 4rem + 2vw, 7.5rem);
+		}
+	}
+}

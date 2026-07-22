@@ -1,0 +1,42 @@
+// ============================================================
+// Components / Pagination — archive pages (design-system styled;
+// the Figma file paginates via carousels only).
+// ============================================================
+
+.c-pagination {
+	margin-block-start: var(--space-8);
+
+	.nav-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2-5);
+		justify-content: center;
+	}
+
+	.page-numbers {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 3rem;
+		padding: var(--space-3) var(--space-4);
+		color: var(--color-text);
+		background-color: var(--color-grey-10);
+		border: var(--border);
+		border-radius: var(--radius-md);
+
+		&:hover {
+			color: var(--color-white);
+			border-color: var(--color-grey-20);
+		}
+
+		&.current {
+			background-color: var(--color-primary);
+			border-color: var(--color-primary);
+		}
+
+		&.dots {
+			background: none;
+			border-color: transparent;
+		}
+	}
+}
