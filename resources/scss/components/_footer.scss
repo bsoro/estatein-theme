@@ -1,0 +1,192 @@
+// ============================================================
+// Components / Footer
+// Figma: main area on Grey/08 canvas — brand column (logo +
+// 423px newsletter input, 66px tall, Grey/15 border) and five
+// link columns (16px labels Grey/60, 16px white links, 20px gap).
+// Bottom bar: full-bleed Grey/10, copyright/terms left, 52px
+// circular social buttons right.
+// ============================================================
+
+@use '../tools/mixins' as *;
+
+.c-footer {
+	margin-block-start: auto;
+
+	&__main {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-8);
+		padding-block: clamp(3.125rem, 2.4rem + 3vw, 6.25rem);
+
+		@include mq('lg') {
+			flex-direction: row;
+			gap: var(--space-12);
+			justify-content: space-between;
+		}
+	}
+
+	&__brand {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-7);
+		flex-shrink: 0;
+	}
+
+	&__newsletter {
+		position: relative;
+		display: flex;
+		align-items: center;
+		width: min(26.4375rem, 100%); // Figma: 423px.
+
+		input {
+			width: 100%;
+			height: 4.125rem; // Figma: 66px.
+			padding-inline: 3.625rem 3.5rem;
+			font-size: var(--text-small);
+			color: var(--color-text);
+			background: transparent;
+			border: var(--border);
+			border-radius: var(--radius-lg);
+
+			@include focus-ring;
+
+			&::placeholder {
+				color: var(--color-text-muted);
+			}
+		}
+
+		&-icon,
+		button svg {
+			width: 1.5rem;
+			height: 1.5rem;
+		}
+
+		// Leading mail icon.
+		> .c-icon {
+			position: absolute;
+			left: var(--space-6);
+			pointer-events: none;
+		}
+
+		button {
+			position: absolute;
+			right: var(--space-4);
+			display: inline-flex;
+			padding: var(--space-1);
+			color: var(--color-white);
+			cursor: pointer;
+			background: none;
+			border: 0;
+
+			@include focus-ring;
+
+			svg {
+				width: 1.875rem; // Figma: 30px send icon.
+				height: 1.875rem;
+			}
+		}
+	}
+
+	// Five link columns from the nav menu (depth 2).
+	&__columns-list {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: var(--space-8) var(--space-6);
+
+		@include mq('md') {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		@include mq('xl') {
+			display: flex;
+			gap: clamp(2rem, 1rem + 3vw, 6.25rem);
+		}
+
+		// Column headings (top-level items).
+		> li > a {
+			display: block;
+			margin-block-end: var(--space-6);
+			font-size: var(--text-small);
+			font-weight: var(--font-weight-medium);
+			color: var(--color-grey-40);
+			pointer-events: none; // Headings are grouping labels, not links.
+		}
+
+		.sub-menu {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-5);
+
+			a {
+				font-size: var(--text-small);
+				color: var(--color-white);
+
+				&:hover {
+					color: var(--color-accent);
+				}
+			}
+		}
+	}
+
+	// Bottom bar — full-bleed Grey/10.
+	&__bar {
+		background-color: var(--color-grey-10);
+	}
+
+	&__bar-inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-5);
+		align-items: center;
+		padding-block: var(--space-4);
+
+		@include mq('lg') {
+			flex-direction: row;
+			justify-content: space-between;
+			min-height: 6.5rem; // Figma: 104px bar.
+			padding-block: var(--space-4);
+		}
+	}
+
+	&__legal {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-8);
+		font-size: var(--text-small);
+
+		a {
+			color: var(--color-white);
+
+			&:hover {
+				color: var(--color-accent);
+			}
+		}
+	}
+
+	&__social {
+		display: flex;
+		gap: var(--space-2-5);
+
+		&-link {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 3.25rem; // Figma: 52px.
+			aspect-ratio: 1;
+			color: var(--color-white);
+			background-color: var(--color-grey-08);
+			border-radius: var(--radius-pill);
+			transition: background-color var(--duration-base) var(--ease-out);
+
+			&:hover {
+				color: var(--color-white);
+				background-color: var(--color-primary);
+			}
+
+			svg {
+				width: 1.5rem;
+				height: 1.5rem;
+			}
+		}
+	}
+}

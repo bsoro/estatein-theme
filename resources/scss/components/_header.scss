@@ -1,0 +1,167 @@
+// ============================================================
+// Components / Header + Primary Nav
+// Figma: Grey/10 bg, Grey/15 bottom border, 20px py, 162px px
+// (fluid), logo 160×48, centered 18px links with 30px gap.
+// Active link = Grey/08 pill with Grey/15 border (10px radius,
+// 24×14 padding). Mobile: hamburger + slide-in drawer.
+// ============================================================
+
+@use '../tools/mixins' as *;
+
+.c-header {
+	position: relative;
+	z-index: var(--z-header);
+	background-color: var(--color-grey-10);
+	border-block-end: var(--border);
+
+	&__inner {
+		display: flex;
+		gap: var(--space-5);
+		align-items: center;
+		justify-content: space-between;
+		padding-block: var(--space-5);
+	}
+
+	// Hamburger (mobile only).
+	&__toggle {
+		display: inline-flex;
+		flex-direction: column;
+		gap: 5px;
+		padding: var(--space-2-5);
+		cursor: pointer;
+		background: none;
+		border: var(--border);
+		border-radius: var(--radius-md);
+
+		@include focus-ring;
+
+		@include mq('lg') {
+			display: none;
+		}
+	}
+
+	&__toggle-bar {
+		display: block;
+		width: 1.25rem;
+		height: 2px;
+		background-color: var(--color-white);
+		border-radius: 1px;
+		transition: transform var(--duration-base) var(--ease-out), opacity var(--duration-base) var(--ease-out);
+	}
+
+	&__toggle[aria-expanded='true'] &__toggle-bar {
+		&:nth-child(2) {
+			transform: translateY(7px) rotate(45deg);
+		}
+
+		&:nth-child(3) {
+			opacity: 0;
+		}
+
+		&:nth-child(4) {
+			transform: translateY(-7px) rotate(-45deg);
+		}
+	}
+}
+
+.c-logo {
+	display: inline-flex;
+	gap: 0.625rem;
+	align-items: center;
+	flex-shrink: 0;
+
+	&:hover {
+		color: inherit;
+	}
+
+	&__symbol {
+		width: 3rem;
+		height: 3rem;
+	}
+
+	&__text {
+		width: 6.375rem;
+		height: auto;
+	}
+}
+
+.c-nav {
+	display: flex;
+	align-items: center;
+	gap: var(--space-5);
+
+	// Mobile drawer.
+	@include mq-down('lg') {
+		position: fixed;
+		inset: 0;
+		z-index: var(--z-drawer);
+		flex-direction: column;
+		justify-content: center;
+		gap: var(--space-7);
+		visibility: hidden;
+		background-color: var(--color-grey-08);
+		opacity: 0;
+		transition:
+			opacity var(--duration-base) var(--ease-out),
+			visibility var(--duration-base) var(--ease-out);
+
+		.is-nav-open & {
+			visibility: visible;
+			opacity: 1;
+		}
+	}
+
+	&__list {
+		display: flex;
+		gap: var(--space-7);
+		align-items: center;
+
+		@include mq-down('lg') {
+			flex-direction: column;
+		}
+	}
+
+	&__link {
+		display: inline-flex;
+		padding: var(--space-3) var(--space-6);
+		font-size: var(--text-body);
+		color: var(--color-text);
+		border: 1px solid transparent;
+		border-radius: var(--radius-md);
+		transition:
+			background-color var(--duration-base) var(--ease-out),
+			border-color var(--duration-base) var(--ease-out);
+
+		@include focus-ring;
+
+		&:hover {
+			color: var(--color-white);
+			border-color: var(--color-border);
+		}
+	}
+
+	// Active page pill.
+	&__item.is-active &__link {
+		background-color: var(--color-grey-08);
+		border-color: var(--color-border);
+	}
+
+	&__contact {
+		flex-shrink: 0;
+	}
+
+	// Desktop: nav sits between logo and the contact button, links centered.
+	@include mq('lg') {
+		flex: 1 1 auto;
+		justify-content: space-between;
+
+		&__list {
+			margin-inline: auto;
+		}
+	}
+}
+
+// Lock page scroll while the drawer is open.
+.is-nav-open {
+	overflow: hidden;
+}

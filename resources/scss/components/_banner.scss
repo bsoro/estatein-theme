@@ -1,0 +1,63 @@
+// ============================================================
+// Components / Top Banner
+// Figma: Grey/10 bg, Grey/15 bottom border, 18px py, centered
+// 18px text + underlined link, circular close (white 10%).
+// ============================================================
+
+@use '../tools/mixins' as *;
+
+.c-banner {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1.125rem clamp(3.5rem, 3rem + 2vw, 6rem);
+	background-color: var(--color-grey-10);
+	border-block-end: var(--border);
+
+	&[hidden] {
+		display: none;
+	}
+
+	&__text {
+		font-size: var(--text-body);
+		text-align: center;
+	}
+
+	&__link {
+		text-decoration: underline;
+		text-underline-position: from-font;
+	}
+
+	&__close {
+		position: absolute;
+		top: 50%;
+		right: var(--space-4);
+		display: inline-flex;
+		padding: var(--space-1);
+		color: var(--color-white);
+		cursor: pointer;
+		background-color: var(--color-overlay-10);
+		border: 0;
+		border-radius: var(--radius-pill);
+		transform: translateY(-50%);
+		transition: background-color var(--duration-fast) var(--ease-out);
+
+		@include focus-ring;
+
+		&:hover {
+			background-color: rgb(255 255 255 / 20%);
+		}
+
+		svg {
+			width: 1.5rem;
+			height: 1.5rem;
+		}
+	}
+
+	@include mq('lg') {
+		&__close {
+			right: var(--space-7);
+		}
+	}
+}
