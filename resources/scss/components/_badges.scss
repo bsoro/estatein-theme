@@ -1,0 +1,32 @@
+// ============================================================
+// Components / Badge — meta pills on property cards.
+// Figma: bg Grey/10, 1px Grey/15 border, radius 28, 14×8 padding,
+// 4px gap, 24px icon, 18px text.
+// ============================================================
+
+.c-badge {
+	display: inline-flex;
+	gap: var(--space-1);
+	align-items: center;
+	padding: var(--space-2) var(--space-3);
+	font-size: var(--text-body);
+	font-weight: var(--font-weight-medium);
+	color: var(--color-text);
+	white-space: nowrap;
+	background-color: var(--color-grey-10);
+	border: var(--border);
+	border-radius: 1.75rem;
+
+	.c-icon {
+		width: 1.5rem;
+		height: 1.5rem;
+		flex-shrink: 0;
+	}
+
+	// Tag pill overlaid on imagery (Properties page cards).
+	&--tag {
+		background-color: var(--color-grey-08);
+		border-color: var(--color-grey-15);
+		font-size: var(--text-small);
+	}
+}

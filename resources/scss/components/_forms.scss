@@ -1,0 +1,220 @@
+// ============================================================
+// Components / Forms
+// Figma: label 20 SemiBold, 16px gap; field bg Grey/10,
+// 1px Grey/15 border, radius 8, 20×24 padding, placeholder
+// Grey/40 18px; column gap 50; checkbox 24px.
+// ============================================================
+
+@use '../tools/mixins' as *;
+
+.c-form {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(1.875rem, 1.5rem + 1.6vw, 3.125rem); // 30 → 50.
+
+	// Responsive field grid: 1 → 2 → up to 4 columns.
+	&__grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-6) clamp(1.25rem, 0.8rem + 2vw, 3.125rem);
+
+		@include mq('md') {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		@include mq('xl') {
+			grid-template-columns: repeat(var(--form-cols, 4), 1fr);
+		}
+	}
+
+	&__field {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+
+		&--wide {
+			grid-column: 1 / -1;
+		}
+	}
+
+	&__label {
+		font-size: clamp(1rem, 0.93rem + 0.3vw, 1.25rem); // 16 → 20.
+		font-weight: var(--font-weight-semibold);
+	}
+
+	&__input,
+	&__select,
+	&__textarea {
+		width: 100%;
+		padding: 1.5rem 1.25rem; // Figma: 24 / 20.
+		font-size: var(--text-body);
+		color: var(--color-text);
+		background-color: var(--color-grey-10);
+		border: var(--border);
+		border-radius: var(--radius-sm);
+		transition: border-color var(--duration-base) var(--ease-out);
+		appearance: none;
+
+		@include focus-ring;
+
+		&:hover {
+			border-color: var(--color-grey-20);
+		}
+
+		&::placeholder {
+			color: var(--color-grey-40);
+		}
+	}
+
+	// Select gets a chevron affordance.
+	&__select-wrap {
+		position: relative;
+
+		.c-icon {
+			position: absolute;
+			top: 50%;
+			right: 1.25rem;
+			width: 1.5rem;
+			height: 1.5rem;
+			pointer-events: none;
+			transform: translateY(-50%);
+		}
+	}
+
+	&__select {
+		padding-inline-end: 3.25rem;
+		cursor: pointer;
+
+		// Placeholder-styled option state (JS toggles is-filled).
+		&:not(.is-filled) {
+			color: var(--color-grey-40);
+		}
+	}
+
+	&__textarea {
+		min-height: 10.625rem; // Figma: 170px.
+		resize: vertical;
+	}
+
+	// Footer row: consent checkbox + submit.
+	&__footer {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-5);
+
+		@include mq('lg') {
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+		}
+	}
+
+	&__consent {
+		display: flex;
+		gap: var(--space-2-5);
+		align-items: center;
+		color: var(--color-text-muted);
+
+		a {
+			color: var(--color-text);
+			text-decoration: underline;
+		}
+	}
+
+	&__checkbox {
+		width: 1.5rem;
+		height: 1.5rem;
+		flex-shrink: 0;
+		cursor: pointer;
+		background-color: var(--color-grey-10);
+		border: var(--border);
+		border-radius: var(--radius-sm);
+		appearance: none;
+		display: inline-grid;
+		place-content: center;
+
+		@include focus-ring;
+
+		&::before {
+			width: 0.875rem;
+			height: 0.875rem;
+			content: '';
+			background-color: var(--color-primary);
+			border-radius: 2px;
+			transform: scale(0);
+			transition: transform var(--duration-fast) var(--ease-out);
+		}
+
+		&:checked::before {
+			transform: scale(1);
+		}
+	}
+
+	// Radio pill pair (preferred contact method).
+	&__contact-method {
+		padding: 0;
+		margin: 0;
+		border: 0;
+	}
+
+	&__radio-row {
+		display: flex;
+		gap: var(--space-4);
+	}
+
+	&__radio {
+		display: flex;
+		flex: 1 1 0;
+		gap: var(--space-2-5);
+		align-items: center;
+		padding: var(--space-4) var(--space-5);
+		cursor: pointer;
+		background-color: var(--color-grey-10);
+		border: var(--border);
+		border-radius: var(--radius-sm);
+		transition: border-color var(--duration-base) var(--ease-out);
+
+		&:has(input:checked) {
+			border-color: var(--color-primary);
+		}
+
+		input {
+			width: 1.25rem;
+			height: 1.25rem;
+			accent-color: var(--color-primary);
+		}
+	}
+
+	// Async status line under the footer.
+	&__status {
+		min-height: 1.5em;
+		color: var(--color-accent);
+
+		&.is-error {
+			color: #ff8589;
+		}
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	// Half-width fields at desktop (budget / contact method row).
+	&__field--half {
+		@include mq('xl') {
+			grid-column: span 2;
+		}
+	}
+
+	// Validation states.
+	&__field.is-invalid &__input,
+	&__field.is-invalid &__select,
+	&__field.is-invalid &__textarea {
+		border-color: #e5484d;
+	}
+
+	&__error {
+		font-size: var(--text-small);
+		color: #ff8589;
+	}
+}

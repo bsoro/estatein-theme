@@ -1,0 +1,99 @@
+// ============================================================
+// Components / Carousel — scroll-snap track + controls bar.
+// Figma controls: top border Grey/15, 20px padding-top,
+// counter 20px (“01” white, “ of 60” Grey/60), pill arrow
+// buttons 14px padding / 30px icon; inactive = transparent,
+// active = Grey/10 fill.
+// ============================================================
+
+@use '../tools/mixins' as *;
+
+.c-carousel {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(1.875rem, 1.5rem + 1.6vw, 3.125rem); // 30 → 50.
+
+	&__track {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 100%;
+		gap: var(--space-5);
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-behavior: smooth;
+		scrollbar-width: none;
+		overscroll-behavior-x: contain;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+
+		> * {
+			scroll-snap-align: start;
+		}
+
+		@include mq('md') {
+			grid-auto-columns: calc((100% - var(--space-5)) / 2);
+		}
+
+		@include mq('xl') {
+			grid-auto-columns: calc((100% - 2 * var(--space-7)) / 3);
+			gap: var(--space-7);
+		}
+	}
+
+	&__controls {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-block-start: var(--space-5);
+		border-block-start: var(--border);
+	}
+
+	&__counter {
+		font-size: 1.25rem;
+		color: var(--color-text-muted);
+
+		b {
+			font-weight: var(--font-weight-medium);
+			color: var(--color-text);
+		}
+	}
+
+	&__buttons {
+		display: flex;
+		gap: var(--space-2-5);
+	}
+
+	&__button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: var(--space-3);
+		color: var(--color-text);
+		cursor: pointer;
+		background-color: var(--color-grey-10);
+		border: var(--border);
+		border-radius: var(--radius-pill);
+		transition:
+			background-color var(--duration-base) var(--ease-out),
+			opacity var(--duration-base) var(--ease-out);
+
+		@include focus-ring;
+
+		svg {
+			width: 1.875rem;
+			height: 1.875rem;
+		}
+
+		&:hover {
+			background-color: var(--color-grey-15);
+		}
+
+		&:disabled {
+			cursor: default;
+			background-color: transparent;
+			opacity: 0.5;
+		}
+	}
+}

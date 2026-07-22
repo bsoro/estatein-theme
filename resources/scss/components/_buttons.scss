@@ -1,0 +1,85 @@
+// ============================================================
+// Components / Buttons — BEM: .c-btn
+// Variants map 1:1 to the Figma button styles.
+// ============================================================
+
+@use '../tools/mixins' as *;
+
+.c-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	padding: var(--space-3) var(--space-6);
+	font-size: var(--text-body);
+	font-weight: var(--font-weight-medium);
+	line-height: var(--leading-body);
+	color: var(--color-text);
+	white-space: nowrap;
+	cursor: pointer;
+	background-color: transparent;
+	border: var(--border);
+	border-radius: var(--radius-md);
+	transition:
+		background-color var(--duration-base) var(--ease-out),
+		border-color var(--duration-base) var(--ease-out),
+		color var(--duration-base) var(--ease-out);
+
+	@include focus-ring;
+
+	// Primary — solid purple (e.g. “Browse Properties”).
+	&--primary {
+		background-color: var(--color-primary);
+		border-color: var(--color-primary);
+
+		&:hover {
+			color: var(--color-white);
+			background-color: var(--color-primary-hover);
+			border-color: var(--color-primary-hover);
+		}
+	}
+
+	// Secondary — dark surface with border (e.g. “Learn More”).
+	&--secondary {
+		background-color: var(--color-grey-08);
+		border-color: var(--color-border);
+
+		&:hover {
+			color: var(--color-white);
+			background-color: var(--color-grey-10);
+			border-color: var(--color-grey-20);
+		}
+	}
+
+	// Tertiary — surface tone (used on cards / dark bands).
+	&--tertiary {
+		background-color: var(--color-grey-10);
+		border-color: var(--color-border);
+
+		&:hover {
+			color: var(--color-white);
+			background-color: var(--color-grey-15);
+		}
+	}
+
+	// Icon-only circular button (carousel arrows, banner close).
+	&--icon {
+		padding: var(--space-3);
+		border-radius: var(--radius-pill);
+
+		svg {
+			width: 1.5rem;
+			height: 1.5rem;
+		}
+	}
+
+	&:disabled,
+	&[aria-disabled='true'] {
+		color: var(--color-grey-30);
+		pointer-events: none;
+	}
+
+	&--block {
+		width: 100%;
+	}
+}
